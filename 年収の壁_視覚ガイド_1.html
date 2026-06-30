@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>長男のバイト「年収の壁」早見ガイド</title>
+<style>
+  :root{
+    --ink:#1b2a2c;
+    --ink-soft:#4a5b5c;
+    --paper:#f1f3ee;
+    --card:#ffffff;
+    --line:#d7ddd4;
+
+    --safe:#2c7a4b;          /* go */
+    --safe-fill:#dcecdf;
+    --safe-fill-2:#eef6ef;
+
+    --warn:#bf7d12;          /* caution */
+    --warn-fill:#f7e9cd;
+
+    --danger:#bd392a;        /* stop */
+    --danger-fill:#f3d8d2;
+
+    --gold:#a9791c;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo",sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:30px 22px 60px;}
+
+  .eyebrow{
+    font-size:12px;letter-spacing:.22em;font-weight:700;
+    color:var(--safe);text-transform:none;margin:0 0 10px;
+  }
+  h1{
+    font-size:clamp(26px,5.2vw,40px);
+    line-height:1.25;font-weight:800;letter-spacing:.01em;margin:0 0 8px;
+  }
+  .sub{color:var(--ink-soft);font-size:15px;margin:0 0 26px;}
+
+  /* rule basis */
+  .basis{
+    display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px;
+  }
+  .chip{
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;font-size:13px;color:var(--ink-soft);
+  }
+  .chip b{color:var(--ink);}
+
+  /* hero number */
+  .hero{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:26px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 30px;
+    margin:0 0 34px;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--safe);
+  }
+  .hero-num{display:flex;align-items:baseline;gap:6px;}
+  .hero-num .star{color:var(--gold);font-size:26px;align-self:center;margin-right:6px;}
+  .hero-num .n{font-size:clamp(56px,13vw,96px);font-weight:800;line-height:.9;letter-spacing:-.02em;color:var(--safe);}
+  .hero-num .u{font-size:clamp(20px,4vw,30px);font-weight:800;color:var(--safe);}
+  .hero-num .le{font-size:clamp(15px,3vw,20px);font-weight:700;color:var(--ink-soft);align-self:flex-end;margin-bottom:6px;}
+  .hero-side{flex:1;min-width:210px;}
+  .hero-side .mo{font-size:15px;color:var(--ink-soft);margin:0 0 6px;}
+  .hero-side .mo b{color:var(--ink);font-size:17px;}
+  .hero-side .why{font-size:14px;color:var(--ink-soft);margin:0;}
+
+  /* gauge diagram */
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:26px 24px 30px;margin:0 0 30px;
+  }
+  .panel h2{font-size:18px;font-weight:800;margin:0 0 4px;}
+  .panel .lead{font-size:13.5px;color:var(--ink-soft);margin:0 0 22px;}
+
+  .gauge-row{display:flex;gap:18px;align-items:stretch;}
+  .gauge{position:relative;width:66px;flex:none;height:520px;
+    border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  .band{position:absolute;left:0;right:0;}
+  .band.safe{bottom:0;height:78.5%;background:linear-gradient(180deg,var(--safe-fill),var(--safe-fill-2));}
+  .band.warn{bottom:78.5%;height:5.7%;background:var(--warn-fill);}
+  .band.danger{bottom:84.2%;height:15.8%;background:var(--danger-fill);}
+  /* true-position notches on the gauge */
+  .notch{position:absolute;left:0;right:0;height:0;border-top:1.5px solid rgba(27,42,44,.22);}
+  .notch.red{border-top:2px solid var(--danger);}
+  .notch.ink{border-top:2px solid var(--ink);}
+  .notch.green{border-top:2px solid var(--safe);}
+  .notch.faint{border-top:1.5px dashed rgba(27,42,44,.3);}
+  .gauge .axis0{position:absolute;left:6px;bottom:4px;font-size:11px;color:var(--ink-soft);}
+  .gauge .axistop{position:absolute;left:6px;top:4px;font-size:11px;color:var(--ink-soft);}
+
+  /* annotation list: evenly spaced, never overlaps at any width */
+  .annos{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:2px 0;}
+  .tick{display:flex;gap:12px;align-items:flex-start;}
+  .tick .sev{flex:none;width:4px;border-radius:2px;background:var(--line);align-self:stretch;min-height:34px;}
+  .tick.t160 .sev{background:var(--danger);}
+  .tick.t150 .sev{background:var(--ink);}
+  .tick.t149 .sev{background:var(--safe);}
+  .tick .lab{min-width:0;}
+  .tick .amt{font-weight:800;font-size:15px;line-height:1.25;}
+  .tick .amt small{font-weight:700;font-size:12px;color:var(--ink-soft);}
+  .tick .desc{font-size:12.5px;color:var(--ink-soft);line-height:1.4;margin-top:2px;}
+  .tick.t160 .amt{color:var(--danger);}
+  .tick.t150 .amt{color:var(--ink);}
+  .tick.t149 .amt{color:var(--safe);}
+  .tick.t149 .star{color:var(--gold);}
+  .tick.t123 .amt{color:var(--ink-soft);}
+  .tick.t188 .amt{color:var(--ink-soft);}
+
+  /* zone legend under gauge */
+  .zones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:24px;}
+  .zone{border-radius:12px;padding:12px 14px;border:1px solid var(--line);}
+  .zone .zt{font-weight:800;font-size:14px;margin:0 0 3px;display:flex;align-items:center;gap:7px;}
+  .zone .dot{width:11px;height:11px;border-radius:50%;flex:none;}
+  .zone .zd{font-size:12.5px;color:var(--ink-soft);margin:0;}
+  .zone.z-safe{background:var(--safe-fill-2);} .zone.z-safe .dot{background:var(--safe);} .zone.z-safe .zt{color:var(--safe);}
+  .zone.z-warn{background:var(--warn-fill);} .zone.z-warn .dot{background:var(--warn);} .zone.z-warn .zt{color:var(--warn);}
+  .zone.z-danger{background:var(--danger-fill);} .zone.z-danger .dot{background:var(--danger);} .zone.z-danger .zt{color:var(--danger);}
+
+  /* walls detail cards */
+  .walls{display:grid;gap:12px;margin:0 0 30px;}
+  .wall{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;display:flex;gap:16px;align-items:flex-start;border-left-width:6px;}
+  .wall.w1{border-left-color:var(--danger);}
+  .wall.w2{border-left-color:var(--warn);}
+  .wall.w3{border-left-color:var(--warn);}
+  .wall.w4{border-left-color:var(--safe);}
+  .wall .amt{font-weight:800;font-size:17px;flex:none;min-width:96px;}
+  .wall.w1 .amt{color:var(--danger);} .wall.w2 .amt,.wall.w3 .amt{color:var(--warn);} .wall.w4 .amt{color:var(--safe);}
+  .wall .body h3{font-size:15px;margin:0 0 3px;font-weight:800;}
+  .wall .body p{font-size:13.5px;color:var(--ink-soft);margin:0;}
+
+  /* misconceptions */
+  .miscon{background:var(--safe-fill-2);border:1px solid var(--line);border-radius:18px;padding:24px;margin:0 0 28px;}
+  .miscon h2{font-size:18px;font-weight:800;margin:0 0 14px;}
+  .mi{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);}
+  .mi:first-of-type{border-top:none;}
+  .mi .ok{color:var(--safe);font-weight:800;flex:none;}
+  .mi .t{font-size:14px;}
+  .mi .t b{display:block;margin-bottom:1px;}
+  .mi .t span{color:var(--ink-soft);font-size:13px;}
+
+  /* footnotes */
+  .notes{border:1px dashed var(--line);border-radius:16px;padding:22px 24px;background:transparent;}
+  .notes h2{font-size:15px;font-weight:800;margin:0 0 12px;letter-spacing:.04em;}
+  .notes ul{margin:0;padding-left:1.1em;}
+  .notes li{font-size:13px;color:var(--ink-soft);margin-bottom:8px;}
+  .notes li b{color:var(--ink);}
+
+  footer{margin-top:26px;font-size:11.5px;color:var(--ink-soft);line-height:1.6;}
+
+  /* keep blocks intact across page breaks (PDF) */
+  .hero,.panel,.miscon,.notes,.wall,.gauge-row,.zones{
+    break-inside:avoid;page-break-inside:avoid;
+  }
+
+  @media (max-width:560px){
+    .hero{padding:22px 20px;}
+    .gauge-row{gap:12px;}
+    .gauge{width:48px;height:540px;}
+    .zones{grid-template-columns:1fr;}
+    .wall{flex-direction:column;gap:6px;}
+    .wall .amt{min-width:0;}
+  }
+
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:none;padding:0;}
+    .hero,.panel,.wall,.miscon,.notes{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">大学1年生・長男のアルバイト ／ 多子世帯（扶養3名）</p>
+  <h1>いくらまで稼いでOK？<br>「年収の壁」早見ガイド</h1>
+  <p class="sub">手取りと学費免除を両方守るための、今年のバイト代の上限。</p>
+
+  <div class="basis">
+    <span class="chip">数える期間：<b>1月〜12月の給与総額</b>（学校の年度ではない）</span>
+    <span class="chip">年齢判定：<b>12月31日時点</b></span>
+    <span class="chip">長男は<b>今年ずっと19歳扱い</b> → 緩和ルール（150万・160万）適用</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-num">
+      <span class="star">★</span>
+      <span class="n">149</span><span class="u">万円</span><span class="le">以下</span>
+    </div>
+    <div class="hero-side">
+      <p class="mo">月平均にすると <b>約12.4万円</b> まで</p>
+      <p class="why">実質的な分かれ目は「150万円」一本。健康保険・親の税控除・本人の所得税が同時にここで動くため、少し手前の149万円を上限にすると全部を確実に守れます。</p>
+    </div>
+  </div>
+
+  <!-- GAUGE -->
+  <div class="panel">
+    <h2>年収メーター</h2>
+    <p class="lead">下から積み上がるバイト代が、どの高さで何を壊すか。緑のうちは全部キープ、オレンジは「働き損」、赤に入ると学費が消えます。</p>
+
+    <div class="gauge-row">
+      <div class="gauge" aria-hidden="true">
+        <div class="band safe"></div>
+        <div class="band warn"></div>
+        <div class="band danger"></div>
+        <span class="notch faint" style="bottom:64.7%;"></span>
+        <span class="notch green" style="bottom:78.4%;"></span>
+        <span class="notch red" style="bottom:84.2%;"></span>
+        <span class="notch faint" style="bottom:98.9%;"></span>
+        <span class="axistop">190万</span>
+        <span class="axis0">0円</span>
+      </div>
+
+      <div class="annos">
+        <div class="tick t188">
+          <span class="sev"></span>
+          <span class="lab">
+            <span class="amt">188万円 <small>（参考）</small></span>
+            <span class="desc">ここで親の特別控除がゼロに。崖ではなく、150万から徐々に減った末の到達点。</span>
+          </span>
+        </div>
+
+        <div class="tick t160">
+          <span class="sev"></span>
+          <span class="lab">
+            <span class="amt">160万円 ／ 学費の崖</span>
+            <span class="desc">超えると多子世帯のカウントから外れ、<b>きょうだい全員の学費免除が消滅</b>。最大の損失。</span>
+          </span>
+        </div>
+
+        <div class="tick t150">
+          <span class="sev"></span>
+          <span class="lab">
+            <span class="amt">150万円 ／ 三重の節目</span>
+            <span class="desc">①健康保険の扶養を外れる ②親の控除が満額63万から減り始める ③本人に所得税が出始める。</span>
+          </span>
+        </div>
+
+        <div class="tick t149">
+          <span class="sev"></span>
+          <span class="lab">
+            <span class="amt"><span class="star">★</span> 149万円 ／ ベスト上限</span>
+            <span class="desc">ここまでなら学費・健康保険・親の控除・本人の税、すべて無傷。世帯の手取りが最大。</span>
+          </span>
+        </div>
+
+        <div class="tick t123">
+          <span class="sev"></span>
+          <span class="lab">
+            <span class="amt">123万円 <small>（旧103万の壁）</small></span>
+            <span class="desc">かつての「103万円の壁」は123万に引き上げ済み。長男は勤労学生控除も使えるので気にしなくてOK。</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="zones">
+      <div class="zone z-safe">
+        <p class="zt"><span class="dot"></span>〜149万円</p>
+        <p class="zd">ゴールデンゾーン。全部キープして手取り最大。</p>
+      </div>
+      <div class="zone z-warn">
+        <p class="zt"><span class="dot"></span>150〜160万円</p>
+        <p class="zd">働き損ゾーン。学費は無事だが保険・税で目減り。</p>
+      </div>
+      <div class="zone z-danger">
+        <p class="zt"><span class="dot"></span>160万円超</p>
+        <p class="zd">危険ゾーン。学費免除がきょうだい全員分消える。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WALLS -->
+  <div class="walls">
+    <div class="wall w1">
+      <span class="amt">160万円超</span>
+      <div class="body">
+        <h3>学費無償化の壁 — 全員打ち切り（最重要）</h3>
+        <p>長男が扶養カウントから外れると「子3人」が「2人」になり、多子世帯の無償化が世帯ごと終了。長男だけでなく下のきょうだいの分も連鎖で消え、数十万〜百万円規模の損失になりえます。</p>
+      </div>
+    </div>
+    <div class="wall w2">
+      <span class="amt">150万円〜</span>
+      <div class="body">
+        <h3>社会保険の壁 — 親の扶養から脱退</h3>
+        <p>150万円以上で健康保険の被扶養者を外れ、長男自身が国民健康保険・国民年金を自費負担に。手取りが大きく減る「働き損」が発生します。</p>
+      </div>
+    </div>
+    <div class="wall w3">
+      <span class="amt">150万円超〜</span>
+      <div class="body">
+        <h3>親の税金の壁 — 控除がなだらかに減少</h3>
+        <p>親の控除(63万)が満額なのは150万円まで。超えると段階的に減り、188万円でゼロ。一気に跳ね上がる崖はありません。</p>
+      </div>
+    </div>
+    <div class="wall w4">
+      <span class="amt">〜150万円</span>
+      <div class="body">
+        <h3>本人の所得税 — 勤労学生控除でほぼゼロ</h3>
+        <p>非課税の基礎ライン123万円に勤労学生控除27万円が乗るため、長男の所得税は約150万円まで実質かかりません（控除を受けるには申告が必要）。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISCONCEPTIONS -->
+  <div class="miscon">
+    <h2>気にしなくていい「壁」</h2>
+    <div class="mi">
+      <span class="ok">✓ 対象外</span>
+      <span class="t"><b>106万円の壁（社会保険加入）</b><span>通常の昼間学生（大学生）は法律で一律に対象外。考える必要はありません。</span></span>
+    </div>
+    <div class="mi">
+      <span class="ok">✓ もう無い</span>
+      <span class="t"><b>税金の「崖」</b><span>「1円超えたら親の税金が急増」は昔の話。今はなだらかに増える仕組みです。</span></span>
+    </div>
+    <div class="mi">
+      <span class="ok">✓ 引き上げ済</span>
+      <span class="t"><b>103万円の壁</b><span>非課税ラインは123万円に拡大。長男は勤労学生控除も使えるので、ここはゴールではありません。</span></span>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="notes">
+    <h2>見落としやすい注意点</h2>
+    <ul>
+      <li><b>健康保険の150万は「通勤手当込み」で判定。</b>交通費が出るバイトだと、給与だけの実質上限は150万より少し下がります。149万を目安にする理由のひとつです。</li>
+      <li><b>住民税は別枠。</b>所得税が149万までゼロでも、住民税は110万円前後から少額かかる場合があります（自治体により異なる）。</li>
+      <li><b>学費支援への反映には約1年のタイムラグ。</b>今年（1〜12月）の収入が判定に効いてくるのは翌年10月分の支援から。今年の上限管理が来年度の免除を左右します。</li>
+      <li><b>業務委託（フードデリバリー等）は基準が違う。</b>給与ではなく事業所得になり、多子世帯カウントの上限は95万円（経費差引後）です。</li>
+      <li><b>制度は流動的。</b>最終判断の前に、文部科学省「高等教育の修学支援新制度」や日本学生支援機構（JASSO）の最新情報で確認を。</li>
+    </ul>
+  </div>
+
+  <footer>
+    出典：文部科学省「多子世帯（子供3人以上）への授業料等無償化」FAQ／2025年7月公布・2026年10月施行の省令（19〜23歳未満は年収160万円以下でカウント）／令和7年度税制改正（特定親族特別控除・基礎控除/給与所得控除の引き上げ）／健康保険の被扶養者基準の見直し（2025年10月〜、19〜23歳未満は150万円未満）。本資料は一般的な整理であり、個別の判断は上記公式情報・専門家の確認を推奨します。
+  </footer>
+
+</div>
+</body>
+</html>
